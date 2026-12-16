@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faro · radar de oportunidades freelance</title>
+<meta name="description" content="Cole o anúncio de uma vaga freelance e o Faro dá a nota de encaixe com o seu perfil, explica cada ponto e monta o rascunho da proposta. Grátis, sem cadastro, os dados ficam no seu navegador.">
+<meta name="theme-color" content="#2f5bea">
+<link rel="canonical" href="https://zawamagnani.github.io/faro/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Faro · radar de oportunidades freelance">
+<meta property="og:description" content="Nota de encaixe explicada e rascunho de proposta para cada vaga. Sem cadastro.">
+<meta property="og:url" content="https://zawamagnani.github.io/faro/">
+<meta property="og:image" content="https://zawamagnani.github.io/faro/img/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div class="note" id="nota-exemplo">As vagas marcadas como "exemplo" são fictícias. Importe as suas na aba Importar; tudo fica salvo só neste navegador.</div>
+<div class="app">
+<aside>
+<div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2f5bea"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 19l6 6" stroke="#7ff0c4" stroke-width="3.4" stroke-linecap="round"/></svg>faro</div>
+<nav aria-label="Seções" style="display:contents">
+<button class="nav" data-aba="oportunidades"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h14M3 10h14M3 16h9"/></svg>Oportunidades<b id="nNovo">0</b></button>
+<button class="nav" data-aba="propostas"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3h9l3 3v11H4z"/><path d="M7 10h6M7 13h4"/></svg>Propostas<b id="nProp">0</b></button>
+<button class="nav" data-aba="importar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>Importar</button>
+<button class="nav" data-aba="criterios"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="2.5"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.3 4.3l2.1 2.1M13.6 13.6l2.1 2.1M4.3 15.7l2.1-2.1M13.6 6.4l2.1-2.1"/></svg>Critérios</button>
+</nav>
+<div class="plan"><strong>Grátis e privado</strong>Sem cadastro e sem servidor: as vagas, as notas e as propostas ficam só neste navegador.</div>
+</aside>
+<main tabindex="-1">
+
+<section class="tela" data-tela="oportunidades">
+<div class="head"><h1>Oportunidades</h1><button class="btn pri" data-aba="importar">Importar vaga</button>
+<p>Cada vaga ganha uma nota de 0 a 100 conforme os seus critérios. As melhores aparecem primeiro.</p></div>
+<div class="kpis">
+<div class="kpi"><span>Na fila</span><strong id="kTot">0</strong><em>vagas importadas</em></div>
+<div class="kpi"><span>Com bom encaixe</span><strong id="kBom">0</strong><em>acima da sua nota mínima</em></div>
+<div class="kpi"><span>Aprovadas</span><strong id="kOk">0</strong><em>prontas para proposta</em></div>
+<div class="kpi"><span>Propostas enviadas</span><strong id="kEnv">0</strong><em>marcadas por você</em></div>
+</div>
+<div class="cols">
+<section class="panel" aria-labelledby="tl">
+<div class="ph"><h2 id="tl">Fila</h2>
+<button class="chip" data-f="todas">Todas</button><button class="chip" data-f="boas">Bom encaixe</button><button class="chip" data-f="aprovadas">Aprovadas</button><button class="chip" data-f="descartadas">Descartadas</button>
+</div>
+<ul class="list" id="list"></ul>
+</section>
+<section class="panel det" id="det" aria-live="polite"></section>
+</div>
+</section>
+
+<section class="tela" data-tela="propostas" hidden>
+<div class="head"><h1>Propostas</h1><p>Os rascunhos que você montou. Edite na vaga, copie e cole na plataforma.</p></div>
+<div class="grid2" id="listaProp"></div>
+</section>
+
+<section class="tela" data-tela="importar" hidden>
+<div class="head"><h1>Importar vagas</h1><p>Copie o anúncio inteiro da plataforma (Workana, 99Freelas, Freelancer, LinkedIn...) e cole aqui. O Faro encontra o orçamento, o prazo e o número de propostas sozinho.</p></div>
+<div class="grid2">
+<form class="panel form" id="formTexto">
+<h2 style="font:600 16px Sora,sans-serif">Colar o anúncio</h2>
+<label for="txtVaga">Texto da vaga <span class="dica">A primeira linha vira o título.</span>
+<textarea id="txtVaga" rows="10" placeholder="Landing page para clínica odontológica&#10;Orçamento: R$ 1.500 – 2.500&#10;Prazo: 15 dias&#10;4 propostas&#10;Precisamos de uma página com agendamento..."></textarea></label>
+<div class="two"><label for="txtFonte">Plataforma <input id="txtFonte" placeholder="Workana"></label><label for="txtLink">Link <input id="txtLink" type="url" placeholder="https://..."></label></div>
+<p class="err" id="impMsg" aria-live="polite"></p>
+<button class="btn pri" type="submit">Adicionar à fila</button>
+</form>
+<div class="panel form">
+<h2 style="font:600 16px Sora,sans-serif">Planilha ou arquivo</h2>
+<label for="arquivo">Arquivo CSV ou JSON <span class="dica">Colunas: titulo, descricao, orcamento, propostas, prazo, fonte, link. Só "titulo" é obrigatória.</span>
+<input id="arquivo" type="file" accept=".csv,.json,text/csv,application/json"></label>
+<div class="acts"><button class="btn" id="exportar" type="button">Exportar tudo em CSV</button></div>
+<hr style="border:0;border-top:1px solid var(--line)">
+<div class="acts"><button class="btn" id="exemplos" type="button">Carregar exemplos</button><button class="btn" id="limparEx" type="button">Tirar exemplos</button><button class="btn ghost" id="zerar" type="button">Apagar tudo</button></div>
+</div>
+</div>
+</section>
+
+<section class="tela" data-tela="criterios" hidden>
+<div class="head"><h1>Critérios</h1><p>Diga o que você faz e o que não quer. As notas mudam na hora, em todas as vagas.</p></div>
+<div class="grid2">
+<div class="panel form">
+<h2 style="font:600 16px Sora,sans-serif">Suas habilidades <span class="dica">e quantos pontos cada uma vale (até 45 no total)</span></h2>
+<div id="habs" style="display:grid;gap:8px"></div>
+<div class="acts"><button class="btn" id="addHab" type="button">+ Habilidade</button></div>
+<label for="evitar">Evitar <span class="dica">separe por vírgula; cada uma tira 30 pontos</span><input id="evitar"></label>
+<div class="two">
+<label for="minBRL">Orçamento mínimo (R$)<input id="minBRL" type="number" min="0"></label>
+<label for="minUSD">Orçamento mínimo (US$)<input id="minUSD" type="number" min="0"></label>
+<label for="maxProp">Máximo de propostas<input id="maxProp" type="number" min="0"></label>
+<label for="notaBoa">Nota de bom encaixe<input id="notaBoa" type="number" min="0" max="100"></label>
+</div>
+</div>
+<div class="panel form">
+<h2 style="font:600 16px Sora,sans-serif">Modelo de proposta</h2>
+<label for="modelo">Texto <span class="dica">Campos: {titulo} {habilidades} {prazo} {valor} {pergunta} {assinatura}</span><textarea id="modelo" rows="13"></textarea></label>
+<label for="perg">Pergunta final<input id="perg"></label>
+<label for="assin">Assinatura<input id="assin"></label>
+<div class="acts"><button class="btn ghost" id="padrao" type="button">Voltar ao padrão</button></div>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="js/motor.js"></script>
+<script src="js/exemplos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
