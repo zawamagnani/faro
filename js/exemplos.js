@@ -1,15 +1,25 @@
-/* Vagas fictícias, só para a demonstração. Ficam marcadas como "exemplo". */
+/*
+ * Leads fictícios de uma imobiliária fictícia, só para a demonstração.
+ * Ficam marcados como "exemplo" (o botão do WhatsApp não aparece neles).
+ * "haMin" = há quantos minutos o lead chegou; vira data na hora de carregar.
+ */
 window.FARO_EXEMPLOS = [
-  { titulo: "Landing page para clínica odontológica", fonte: "Workana", orcamento: "R$ 1.500 – 2.500", propostas: 4, prazo: "15 dias",
-    descricao: "Precisamos de uma landing page com agendamento de consultas, que funcione bem no celular. Seções de tratamentos, equipe e convênios." },
-  { titulo: "Chatbot de WhatsApp para pizzaria", fonte: "99Freelas", orcamento: "R$ 2.000 – 3.500", propostas: 7, prazo: "20 dias",
-    descricao: "Quero um chatbot com inteligência artificial no WhatsApp que mostre o cardápio, monte o pedido e passe para um atendente quando o cliente pedir." },
-  { titulo: "Painel de vendas em planilha automatizada", fonte: "Freelancer", orcamento: "US$ 300 – 600", propostas: 11, prazo: "10 dias",
-    descricao: "Automação de planilha do Google com relatórios diários de vendas e gráficos. Os dados vêm de duas abas e de um export do sistema." },
-  { titulo: "Logo e identidade visual para cafeteria", fonte: "Workana", orcamento: "R$ 800 – 1.200", propostas: 18, prazo: "7 dias",
-    descricao: "Logo, paleta e aplicações em copo e cardápio para uma cafeteria de bairro." },
-  { titulo: "Site institucional em WordPress com 12 páginas", fonte: "99Freelas", orcamento: "R$ 900", propostas: 23, prazo: "5 dias",
-    descricao: "Site em WordPress com 12 páginas, blog e formulário de contato. Prazo curto." },
-  { titulo: "App de delivery completo (iOS e Android)", fonte: "Freelancer", orcamento: "US$ 250", propostas: 41, prazo: "14 dias",
-    descricao: "App nativo de delivery para iOS e Android com painel do restaurante, pagamentos e rastreio do entregador." }
-].map((v, i) => Object.assign({ id: "ex" + (i + 1), exemplo: true, link: "" }, v));
+  { nome: "Mariana Costa", telefone: "(11) 90000-0001", canal: "Indicação", regiao: "Jardim América", haMin: 12, situacao: "novo",
+    mensagem: "Oi! A Paula me indicou vocês. Quero comprar um apartamento de 3 quartos, financiamento aprovado até R$ 650 mil. Preciso mudar este mês." },
+  { nome: "Rafael Lima", telefone: "(11) 90000-0002", email: "rafael@exemplo.com", canal: "Site", regiao: "Centro", haMin: 45, situacao: "novo",
+    mensagem: "Tenho interesse na casa anunciada no Centro. Pagamento à vista. Posso fazer uma visita amanhã?" },
+  { nome: "Juliana Alves", telefone: "(11) 90000-0003", canal: "WhatsApp", regiao: "Vila Nova", haMin: 190, situacao: "contatado",
+    mensagem: "Quero comprar apartamento na Vila Nova, orçamento uns 420 mil.", prazo: "próxima semana" },
+  { nome: "Carlos Mendes", telefone: "(11) 90000-0004", canal: "Instagram", haMin: 300, situacao: "novo",
+    mensagem: "Quanto custa?" },
+  { nome: "Patrícia Souza", email: "patricia@exemplo.com", canal: "Portal", regiao: "Praia Grande", haMin: 1500, situacao: "novo",
+    mensagem: "Procuro casa para temporada no verão, até R$ 2 mil por semana." },
+  { nome: "Bruno Ferreira", telefone: "(11) 90000-0006", canal: "Site", regiao: "Bela Vista", haMin: 2900, situacao: "negociando",
+    mensagem: "Apartamento de 3 quartos na Bela Vista, até R$ 800 mil. Já visitei dois, quero fechar logo." },
+  { nome: "Lúcia Ramos", telefone: "(11) 90000-0007", canal: "Instagram", regiao: "Centro", haMin: 6000, situacao: "novo",
+    mensagem: "Só estou pesquisando por enquanto, talvez ano que vem. Casa ou apartamento, ainda não sei." },
+  { nome: "Diego Rocha", telefone: "(11) 90000-0008", canal: "Indicação", regiao: "Jardim América", haMin: 8600, situacao: "ganho",
+    mensagem: "Casa no Jardim América, à vista, R$ 900 mil. Quero fechar o quanto antes." },
+  { nome: "Sônia Prado", telefone: "(11) 90000-0009", canal: "Portal", regiao: "Vila Nova", haMin: 11000, situacao: "perdido",
+    mensagem: "Apartamento para comprar, até R$ 250 mil.", obs: "Achou mais barato em outra região." }
+];

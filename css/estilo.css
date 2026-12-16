@@ -86,3 +86,21 @@ textarea.prop{width:100%;font:14px/1.55 Inter,system-ui,sans-serif;resize:vertic
 .pcard pre{white-space:pre-wrap;font:14px/1.55 Inter,system-ui,sans-serif;padding:16px}
 .pcard .acts{padding:0 16px 16px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+/* painel de leads */
+.form select{font:15px Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);background:#fff;width:100%}
+.funil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.et{background:#fff;border:1px solid var(--line);padding:10px 14px;font-size:13px;color:var(--soft);display:flex;align-items:baseline;gap:8px}
+.et:first-child{border-radius:12px 0 0 12px}.et:last-child{border-radius:0 12px 12px 0}
+.et b{font:700 18px Sora,sans-serif;color:var(--ink)}
+.et.ganho b{color:var(--ok)}.et.perdido b{color:var(--bad)}
+.st.contatado{background:var(--warn2);color:var(--warn)}.st.negociando{background:#efe8ff;color:#6b3fd4}
+.st.ganho{background:var(--ok2);color:var(--ok)}.st.perdido{background:#f1f2f6;color:var(--soft)}
+.fogo{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--bad);border-radius:99px;padding:1px 7px;vertical-align:2px;margin-left:4px}
+.msg{border-left:3px solid var(--pri);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;white-space:pre-wrap}
+.etapas{display:flex;flex-wrap:wrap;gap:6px}
+.btn.zap{background:#1fa855;border-color:#1fa855;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+label.lbl{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+label.lbl .dica{text-transform:none;letter-spacing:0}
+.canais label{font-weight:500}
+@media(max-width:760px){.funil{grid-template-columns:repeat(3,minmax(0,1fr))}.et{border-radius:10px!important}}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.kpi{padding:12px}.job h3{white-space:normal}}
